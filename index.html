@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WEB AR Pengenalan Komponen Perangkat Keras Komputer</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+<div id="intro" class="overlay">
+  <div class="box">
+    <h1>Kenali Komponen PC dengan AR</h1>
+    <p>Arahkan kamera HP ke kartu komponen. Model 3D akan muncul di atas kartu.</p>
+    <ol>
+      <li>Izinkan akses kamera.</li>
+      <li>Arahkan ke kartu target.</li>
+      <li>Ketuk model untuk melihat penjelasan.</li>
+      <li>Cubit dengan dua jari untuk zoom.</li>
+    </ol>
+    <button id="start">Mulai</button>
+  </div>
+</div>
+
+<div id="status">Mencari kartu…</div>
+<button id="help-btn" aria-label="Panduan">?</button>
+
+<div id="info" class="hidden" role="dialog" aria-live="polite">
+  <button id="close" aria-label="Tutup">×</button>
+  <h2 id="i-name"></h2>
+  <p id="i-func"></p>
+  <p class="spec" id="i-spec"></p>
+</div>
+
+<a-scene id="scene" mindar-image="imageTargetSrc: targets/targets.mind; autoStart: false; uiScanning: no; uiLoading: no;"
+         color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" embedded
+         vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  <a-camera position="0 0 0" look-controls="enabled: false" cursor="fuse: false; rayOrigin: mouse;" raycaster="far: 10000; objects: .clickable"></a-camera>
+</a-scene>
+<script src="js/app.js"></script>
+</body>
+</html>
